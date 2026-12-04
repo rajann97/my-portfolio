@@ -220,11 +220,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   document.getElementById("liveTime").textContent =
     now.toLocaleTimeString("en-US", timeOptions);
-};
-updateClock();
-setInterval(updateClock, 1000);
+}
   updateClock();
 setInterval(updateClock, 1000);
+  
 </style> <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -240,7 +239,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </header>
 <main>
 <section class="wrap hero" id="home">
- <div class="reveal"> 
+
+   <div class="status">
 <div class="live-clock">
   <div class="clock-top">
     <span class="clock-indicator"></span>
@@ -269,7 +269,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     TIME FLOWS · KEEP BUILDING
   </div>
 </div>
-   
+    <div class="reveal"> 
   <div class="eyebrow">Student • Builder • Lifelong learner</div>
   <h1>Hi, I'm <span class="gradient">Rajan<br>Chaudhary.</span></h1>
   <p class="lead">BSc CSIT student and aspiring software developer. I’m learning to turn ideas into useful, simple, and thoughtful digital experiences.</p>
