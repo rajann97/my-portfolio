@@ -94,7 +94,138 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   color: #61e4d2;
   border-color: #61e4d2;
   transform: translateY(-5px);
-} </style> <link rel="stylesheet"
+  .live-clock {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right,
+      rgba(97, 228, 210, 0.12),
+      transparent 55%),
+    #080d18;
+  border: 1px solid rgba(97, 228, 210, 0.2);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.clock-top,
+.clock-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.clock-top {
+  color: #61e4d2;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.clock-indicator {
+  width: 7px;
+  height: 7px;
+  background: #61e4d2;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #61e4d2;
+}
+
+.clock-online {
+  color: #a6b1c8;
+  border: 1px solid #26364a;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.6rem;
+}
+
+.clock-date {
+  color: #a6b1c8;
+  margin-top: 24px;
+  font-size: 0.82rem;
+}
+
+.clock-time {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  margin: 5px 0 20px;
+  color: #61e4d2;
+  text-shadow: 0 0 25px rgba(97, 228, 210, 0.2);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-bottom {
+  color: #69a7ff;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.clock-progress {
+  height: 3px;
+  background: #17263a;
+  border-radius: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.clock-progress-bar {
+  width: 68%;
+  height: 100%;
+  background: linear-gradient(90deg, #69a7ff, #61e4d2);
+  border-radius: 10px;
+  animation: clockGlow 2s ease-in-out infinite alternate;
+}
+
+.clock-footer {
+  color: #60748f;
+  font-size: 0.6rem;
+  letter-spacing: 1.4px;
+  margin-top: 13px;
+}
+
+@keyframes clockGlow {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+} 
+  function updateClock() {
+  const now = new Date();
+
+  const dateOptions = {
+    timeZone: "Asia/Kathmandu",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  };
+
+  const timeOptions = {
+    timeZone: "Asia/Kathmandu",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  };
+
+  document.getElementById("liveDate").textContent =
+    now.toLocaleDateString("en-US", dateOptions);
+
+  document.getElementById("liveTime").textContent =
+    now.toLocaleTimeString("en-US", timeOptions);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+  
+} 
+</style> <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
@@ -109,7 +240,36 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </header>
 <main>
 <section class="wrap hero" id="home">
- <div class="reveal">
+ <div class="reveal"> 
+<div class="live-clock">
+  <div class="clock-top">
+    <span class="clock-indicator"></span>
+    <span>LIVE SYSTEM TIME</span>
+    <span class="clock-online">ONLINE</span>
+  </div>
+
+  <div class="clock-date" id="liveDate">
+    Loading date...
+  </div>
+
+  <div class="clock-time" id="liveTime">
+    00:00:00
+  </div>
+
+  <div class="clock-bottom">
+    <span>KATHMANDU, NEPAL</span>
+    <span>UTC +05:45</span>
+  </div>
+
+  <div class="clock-progress">
+    <div class="clock-progress-bar"></div>
+  </div>
+
+  <div class="clock-footer">
+    TIME FLOWS · KEEP BUILDING
+  </div>
+</div>
+   
   <div class="eyebrow">Student • Builder • Lifelong learner</div>
   <h1>Hi, I'm <span class="gradient">Rajan<br>Chaudhary.</span></h1>
   <p class="lead">BSc CSIT student and aspiring software developer. I’m learning to turn ideas into useful, simple, and thoughtful digital experiences.</p>
