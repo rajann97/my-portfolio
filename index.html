@@ -94,7 +94,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   color: #61e4d2;
   border-color: #61e4d2;
   transform: translateY(-5px);
-  .live-clock {
+} 
+.live-clock {
   margin-top: 24px;
   padding: 22px;
   border-radius: 20px;
@@ -194,9 +195,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   to {
     opacity: 1;
   }
-} 
-  function updateClock() {
-  const now = new Date();
+  }
+      function updateClock() {
+      const now = new Date();
 
   const dateOptions = {
     timeZone: "Asia/Kathmandu",
@@ -224,7 +225,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 updateClock();
 setInterval(updateClock, 1000);
   
-} 
 </style> <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
