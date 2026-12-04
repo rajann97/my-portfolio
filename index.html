@@ -220,11 +220,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   document.getElementById("liveTime").textContent =
     now.toLocaleTimeString("en-US", timeOptions);
-}
-
+};
 updateClock();
 setInterval(updateClock, 1000);
-  
+  updateClock();
+setInterval(updateClock, 1000);
 </style> <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
