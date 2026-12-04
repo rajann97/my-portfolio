@@ -179,51 +179,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   background: linear-gradient(90deg, #69a7ff, #61e4d2);
   border-radius: 10px;
   animation: clockGlow 2s ease-in-out infinite alternate;
-}
-
-.clock-footer {
-  color: #60748f;
-  font-size: 0.6rem;
-  letter-spacing: 1.4px;
-  margin-top: 13px;
-}
-
-@keyframes clockGlow {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
-  }
-      function updateClock() {
-      const now = new Date();
-
-  const dateOptions = {
-    timeZone: "Asia/Kathmandu",
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  };
-
-  const timeOptions = {
-    timeZone: "Asia/Kathmandu",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true
-  };
-
-  document.getElementById("liveDate").textContent =
-    now.toLocaleDateString("en-US", dateOptions);
-
-  document.getElementById("liveTime").textContent =
-    now.toLocaleTimeString("en-US", timeOptions);
-}
-  updateClock();
-setInterval(updateClock, 1000);
-  
 </style> <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
